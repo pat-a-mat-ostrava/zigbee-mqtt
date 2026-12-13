@@ -41,11 +41,11 @@ jobs:
     steps:
       # Stáhne zdrojový kód repozitáře na runner.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       # Nainstaluje a nastaví Javu
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5.7.0
         with:
           distribution: temurin
           java-version: "25"
@@ -73,7 +73,7 @@ jobs:
         include:
           # Konfigurace image Spring Boot backendu.
           - name: backend
-            context: . # Build context předaný Dockeru.
+            context: ./* # Build context předaný Dockeru.
             dockerfile: Dockerfile # Dockerfile backendu.
             image: mqtt # Název image v GHCR.
 
@@ -81,7 +81,7 @@ jobs:
     steps:
       # Stáhne zdrojový kód repozitáře na runner.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       # Připraví Docker Buildx pro sestavení image.
       - name: Set up Docker Buildx
