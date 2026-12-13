@@ -56,6 +56,9 @@ jobs:
       - name: Run Maven tests
         run: chmod +x mvnw && ./mvnw clean package
 
+    outputs:
+      artifact: target/*.jar
+
   # Sestavení a publikace Docker image; čeká na obě předchozí úlohy.
   build-docker:
     name: Build and publish Docker images # Název úlohy v přehledu Actions.
