@@ -81,7 +81,7 @@ jobs:
         include:
           # Konfigurace image Spring Boot backendu.
           - name: backend
-            context: target # Build context předaný Dockeru.
+            context: . # Build context předaný Dockeru.
             dockerfile: Dockerfile # Dockerfile backendu.
             image: mqtt # Název image v GHCR.
 
