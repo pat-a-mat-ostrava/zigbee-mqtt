@@ -1,4 +1,4 @@
-FROM eclipse-temurin:25
+FROM 3.9-eclipse-temurin-25
 
 COPY target/*-uber.jar /app.jar
 
