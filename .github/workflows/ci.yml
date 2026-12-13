@@ -29,7 +29,7 @@ concurrency:
 jobs:
   # Ověření a sestavení Java backendu.
   build-maven:
-    name: build1 maven
+    name: build maven
     runs-on: ubuntu-latest
 
     # Výchozí adresář pro shellové příkazy v této úloze.
