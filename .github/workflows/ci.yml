@@ -53,20 +53,16 @@ jobs:
           cache-dependency-path: pom.xml
 
       # Sestaví Maven projekt; spustí testy a vytvoří balíček.
-      - name: Run Maven tests
+      - name: Run Maven
         run: chmod +x mvnw && ./mvnw clean package
 
       - name: Upload JAR
         uses: actions/upload-artifact@v7.0.2
         with:
           name: application
-          path: target/*.jar
-
-      - name: Upload Dockerfile
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: dockerfile
-          path: Dockerfile
+          path: |
+            target/*.jar
+            Dockerfile
 
   # Sestavení a publikace Docker image; čeká na obě předchozí úlohy.
   build-docker:
