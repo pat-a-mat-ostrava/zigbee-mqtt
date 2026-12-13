@@ -1,5 +1,5 @@
 # Název workflow, který se zobrazuje v GitHub Actions.
-name: Java Docker CI/CD
+name: Continuous Integration
 
 # Události, které workflow spouštějí.
 on:
