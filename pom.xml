@@ -22,7 +22,7 @@
         <mapstruct-processor.version>1.6.3</mapstruct-processor.version>
         <native-maven-plugin.version>0.11.3</native-maven-plugin.version>
 
-        <docker.name>nexus.osslite.cz/docker/mqtt</docker.name>
+<!--        <docker.name>nexus.osslite.cz/docker/mqtt</docker.name>-->
     </properties>
 
     <build>
