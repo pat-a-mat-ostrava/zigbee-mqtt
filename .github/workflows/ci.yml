@@ -138,8 +138,10 @@ jobs:
       - name: Deploy to Kubernetes
         uses: appleboy/ssh-action@v1
         with:
-          host: ${{ env.DEPLOY_HOST }}
-          port: ${{ env.DEPLOY_PORT }}
+          #host: ${{ env.DEPLOY_HOST }}
+          #port: ${{ env.DEPLOY_PORT }}
+          host: devel.osslite.cz
+          port: 8080
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           script: |
