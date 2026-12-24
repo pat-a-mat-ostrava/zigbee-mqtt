@@ -1,6 +1,6 @@
 package cz.rj.mqtt.config;
 
-import cz.rj.mqtt.MqttProperties;
+import cz.rj.mqtt.IoTProperties;
 import cz.rj.mqtt.service.BrokerPublisherListener;
 import io.moquette.broker.Server;
 import io.moquette.broker.config.ClasspathResourceLoader;
@@ -25,7 +25,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @Slf4j
 class MqttConfiguration {
-    final MqttProperties props;
+    final IoTProperties props;
 
     @EventListener(ApplicationStartedEvent.class)
     public void initialize(ApplicationStartedEvent event) {
@@ -34,7 +34,7 @@ class MqttConfiguration {
     }
 
     @Bean
-    IConfig getConfig(MqttProperties props) {
+    IConfig getConfig(IoTProperties props) {
         var dataDirProp = Path.of(props.getBroker().getDataDir()).normalize();
         var canWrite = dataDirProp.toFile().canWrite();
         var dataDir = dataDirProp.toFile().getAbsolutePath();

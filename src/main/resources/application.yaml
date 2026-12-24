@@ -2,7 +2,12 @@ server.port: 8080
 spring.main.banner-mode: off
 spring.application.name: @project.artifactId@
 
-mqtt.broker:
+spring:
+  threads:
+    virtual:
+      enabled: true
+
+iot.broker:
   data-dir: ${java.io.tmpdir}/mqtt
-mqtt.client:
-  host: localhost
+  client:
+    host: localhost

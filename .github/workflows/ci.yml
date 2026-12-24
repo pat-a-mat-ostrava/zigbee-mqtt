@@ -69,6 +69,8 @@ jobs:
     name: Build and publish Docker images # Název úlohy v přehledu Actions.
     if: github.event_name != 'pull_request' # Nepublikuje image při pull requestu.
     runs-on: [local_runner2, ubuntu-latest] # Úloha běží na GitHub-hosted Ubuntu runneru.
+    runs-on: ubuntu-latest # Úloha běží na GitHub-hosted Ubuntu runneru.
+    environment: production
     # Sestavování image začne až po úspěšném dokončení těchto úloh.
     needs:
       - build-maven
@@ -128,7 +130,9 @@ jobs:
           #tags: |
           #  type=sha # Tag odvozený od identifikátoru commitu.
           tags: |
+            type=raw,value=latest
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/master' }} # Tag stable pouze na větvi main.
+            type=raw,value=canary,enable=${{ github.ref == 'refs/heads/canary_development' }} # Tag canary pouze na canary větvi.
 
       # Sestaví image a nahraje ji do GHCR.
       - name: Build and push Docker image
@@ -142,23 +146,30 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.name }} # Načte cache Buildx pro tuto image.
           cache-to: type=gha,mode=max,scope=${{ matrix.name }} # Uloží maximum vrstev do GitHub Actions cache.
 
+      - name: Upload JAR to server
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ vars.DEPLOY_HOST }}
+          port: ${{ vars.DEPLOY_PORT }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          source: "target/*.jar"
+          target: /apps/playground
+          strip_components: 1
+
       - name: Deploy to Kubernetes
         uses: appleboy/ssh-action@v1
         with:
-          #host: ${{ env.DEPLOY_HOST }}
-          #port: ${{ env.DEPLOY_PORT }}
-#          host: devel.osslite.cz
-#          port: 8080
-           port: 22
-           host: ${{ secrets.DEPLOY_HOST }}
-#          username: ${{ secrets.DEPLOY_USER }}
-           username: jan
-#          key: ${{ secrets.DEPLOY_SSH_KEY }}
-           key: ${{ secrets.DEPLOY_SSH_KEY }}
-           script: |
-            kubectl set image deployment/mqtt \
-            mqtt=ghcr.io/${{ github.repository_owner }}/mqtt:stable
-            kubectl rollout status deployment/mqtt  
+          host: ${{ vars.DEPLOY_HOST }}
+          port: ${{ vars.DEPLOY_PORT }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            echo ahoj
+
+#kubectl set image deployment/mqtt \
+#mqtt=ghcr.io/${{ github.repository_owner }}/mqtt:stable
+#kubectl rollout status deployment/mqtt
 
 ########################### MOJE ÚPRAVY #########
       - name: Pull stable images from GHCR over SSH

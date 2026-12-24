@@ -15,12 +15,12 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.validation.annotation.Validated;
 
 @Configuration(proxyBeanMethods = false)
-@ConfigurationProperties("mqtt")
+@ConfigurationProperties("iot")
 @Validated
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Slf4j
-public class MqttProperties implements InitializingBean {
+public class IoTProperties implements InitializingBean {
     /**
      * Broker configuration
      */

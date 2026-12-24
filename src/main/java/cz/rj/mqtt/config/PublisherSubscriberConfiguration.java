@@ -1,6 +1,6 @@
 package cz.rj.mqtt.config;
 
-import cz.rj.mqtt.MqttProperties;
+import cz.rj.mqtt.IoTProperties;
 import cz.rj.mqtt.service.SubscriberService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,7 +18,7 @@ import org.springframework.context.annotation.Role;
 @Slf4j
 class PublisherSubscriberConfiguration {
     @Bean(destroyMethod = "close")
-    MqttClient publisher(final MqttProperties props) throws Exception {
+    MqttClient publisher(final IoTProperties props) throws Exception {
         var dataStore1 = new MqttDefaultFilePersistence(System.getProperty("java.io.tmpdir") + "/mqtt_client");
         var dataStore = new MemoryPersistence();
 
@@ -33,7 +33,7 @@ class PublisherSubscriberConfiguration {
     }
 
     @Bean(destroyMethod = "close")
-    MqttClient subscriber(final MqttProperties props) throws Exception {
+    MqttClient subscriber(final IoTProperties props) throws Exception {
         var dataStore = new MemoryPersistence();
         var subClient = new MqttClient(props.getBroker().getServerUri(),
                 "subscriber",

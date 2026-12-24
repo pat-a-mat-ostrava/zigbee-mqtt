@@ -6,8 +6,8 @@ import org.springframework.boot.builder.SpringApplicationBuilder;
 /// [Moquette doc](https://moquette-io.github.io/moquette/documentation.html)
 ///
 @SpringBootApplication
-public class MqttApplication {
-    public static void main(String[] args) {
-        new SpringApplicationBuilder(MqttApplication.class).run(args);
+public class IoTApplication {
+    void main(String[] args) {
+        new SpringApplicationBuilder(IoTApplication.class).run(args);
     }
 }
